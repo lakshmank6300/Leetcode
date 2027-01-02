@@ -1,12 +1,12 @@
 class Solution {
 public:
     void sortColors(vector<int>& nums) {
-        int i = 0, j = nums.size() -1;
-        int curr = 0;
-        while(curr <= j){
-            if(nums[curr] == 0) swap(nums[curr++],nums[i++]);
-            else if(nums[curr] == 1) curr++;
-            else swap(nums[curr],nums[j--]);
+        int st = 0, en = nums.size() - 1;
+        for(int i = 0; i <= en; i++){
+            if(nums[i] == 0)
+                swap(nums[i], nums[st++]);
+            else if(nums[i] == 2)
+                swap(nums[i--], nums[en--]);
         }
     }
 };
